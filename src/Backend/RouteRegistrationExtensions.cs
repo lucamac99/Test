@@ -1,5 +1,6 @@
 using Backend.Features.Employees;
 using Backend.Features.Suppliers;
+using Backend.Features.Customers;
 
 namespace Backend;
 
@@ -15,6 +16,10 @@ static class RouteRegistrationExtensions
 
         apiGroup.MapGet("employees/list", async ([AsParameters] EmployeesListQuery query, IMediator mediator) => await mediator.Send(query))
                     .WithName("GetEmployeesList")
+                    .WithOpenApi();
+        /* L'esercizio chiede di creare l'endpoint customer/list anche se penso sia un errore di battitura e si intendesse customers/list */
+        apiGroup.MapGet("customer/list", async ([AsParameters] CustomersListQuery query, IMediator mediator) => await mediator.Send(query))
+                    .WithName("GetCustomersList")
                     .WithOpenApi();
     }
 }
