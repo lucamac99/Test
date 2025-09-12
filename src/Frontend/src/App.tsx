@@ -10,7 +10,7 @@ function App() {
       <CssBaseline />
       <Router>
         <ShellHeader />
-        <Container sx={{pl:1}}>
+        <Container maxWidth="xl">
         <AppRoutes />
         </Container>
       </Router>
